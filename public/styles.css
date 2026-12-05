@@ -1,0 +1,233 @@
+:root {
+  --paper: #e8e2d8;
+  --card: #ffffff;
+  --ink: #161616;
+  --muted: #6a645c;
+  --line: #161616;
+  --ok: #1f6b45;
+  --bad: #8d2b2b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px 20px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Outfit, "Segoe UI", sans-serif;
+  font-weight: 300;
+}
+
+.card {
+  width: min(460px, 100%);
+  background: var(--card);
+  padding: 36px 32px 28px;
+  box-shadow: 0 20px 50px rgba(48, 38, 28, 0.08);
+}
+
+.logo {
+  display: block;
+  width: min(280px, 86%);
+  height: auto;
+  margin: 0 auto 8px;
+}
+
+h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.lede {
+  margin: 16px auto 0;
+  max-width: 34ch;
+  text-align: center;
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+form {
+  margin-top: 28px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  padding: 14px 12px;
+  font: inherit;
+  font-size: 1rem;
+}
+
+input:focus,
+button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+button {
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  padding: 14px 18px;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2a2a2a;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+#status,
+.note {
+  min-height: 1.4em;
+  margin: 12px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+#status.ok,
+.note.ok {
+  color: var(--ok);
+}
+
+#status.bad,
+.note.bad {
+  color: var(--bad);
+}
+
+.fine,
+footer,
+.admin-meta {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.fine {
+  margin: 18px 0 0;
+  text-align: center;
+}
+
+footer {
+  margin-top: 22px;
+}
+
+.admin {
+  width: min(720px, 100%);
+}
+
+.admin h1 {
+  letter-spacing: 0.18em;
+  margin-bottom: 8px;
+}
+
+.admin-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.admin-bar a {
+  color: var(--ink);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+button.linkish {
+  margin-top: 18px;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid #ece7e0;
+  word-break: break-word;
+}
+
+th {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.empty {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+@media (min-width: 520px) {
+  .card {
+    padding: 48px 44px 36px;
+  }
+
+  .row {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .row input[type="email"] {
+    flex: 1;
+  }
+
+  .row button {
+    flex: 0 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+}
