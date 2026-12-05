@@ -37,18 +37,18 @@ git push -u origin main
 
 ## Deploy on Render
 
-`render.yaml` creates a free web service and a free Postgres database in Frankfurt. The service reads `DATABASE_URL` from that database, so emails survive restarts and the free-tier spin-down.
+`render.yaml` creates one free web service. It does not create a database, because this Render workspace is already at the 25 service-and-database limit.
 
-1. In the [Render Dashboard](https://dashboard.render.com), choose **New → Blueprint**.
-2. Connect the `nyashamadzokere/lindajanet-coming-soon` repository.
-3. Apply the Blueprint.
+1. In the Render Dashboard, delete one service you no longer need. The Blueprint cannot be applied until a slot is free.
+2. Choose **New → Blueprint**.
+3. Connect the `NyashaMadzokere/lindajanet-coming-soon` repository.
+4. Apply the Blueprint.
 
-After the first deploy, open the web service → **Environment** and copy `ADMIN_SECRET`. Visit `https://your-service.onrender.com/admin` and paste that secret to see or download the emails.
+After the first deploy, open the web service → **Environment**. Copy `ADMIN_SECRET` and open `https://your-service.onrender.com/admin` with that secret.
 
-The public page is the service URL Render gives you.
+To keep the email list when the free service sleeps, add `DATABASE_URL` in that same Environment page and use a Postgres connection string you already have. Save the variable, then redeploy. Without `DATABASE_URL`, emails are written to the service disk and are lost on sleep or redeploy.
 
 ### Free plan limits
 
 - The site sleeps after 15 minutes with no visitors. The first visit after that takes about a minute.
-- A free Postgres database expires **30 days** after it is created, then Render deletes it after a 14-day grace period. Download the CSV from `/admin` before that, or upgrade the database to a paid plan if the shop is still closed.
-- Each Render workspace can have only one free Postgres database.
+- A workspace can have at most 25 services and databases combined.
