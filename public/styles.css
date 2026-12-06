@@ -157,6 +157,23 @@ footer p {
   margin: 0;
 }
 
+.enquiries {
+  text-align: center;
+}
+
+.enquiries a {
+  color: var(--ink);
+}
+
+.enquiries a:hover {
+  color: #000;
+}
+
+.enquiries a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
 .social {
   display: flex;
   align-items: center;
