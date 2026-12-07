@@ -28,6 +28,7 @@ body {
 
 .card {
   width: min(560px, 100%);
+  margin-inline: auto;
   background: var(--card);
   padding: 36px 32px 28px;
 }
@@ -202,7 +203,9 @@ footer,
 }
 
 footer {
+  width: min(560px, 100%);
   margin-top: 28px;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -348,50 +351,55 @@ footer {
 
 .product {
   position: absolute;
-  width: 92px;
-  height: 92px;
-  fill: none;
+  width: 130px;
+  height: 150px;
+  fill: #161616;
   stroke: #161616;
-  stroke-width: 1.6;
   stroke-linejoin: round;
   stroke-linecap: round;
-  opacity: 0.22;
+  opacity: 0.72;
   animation: drift 10s ease-in-out infinite;
 }
 
 .bag {
-  top: 8%;
-  left: 6%;
+  top: 7%;
+  left: 5%;
   --tilt: -8deg;
 }
 
 .dress {
-  top: 18%;
-  right: 7%;
+  top: 14%;
+  right: 6%;
+  width: 110px;
+  height: 150px;
   --tilt: 6deg;
   animation-delay: -2s;
 }
 
 .heel {
-  top: 58%;
-  left: 5%;
-  --tilt: 10deg;
+  top: 62%;
+  left: 4%;
+  width: 180px;
+  height: 108px;
+  --tilt: -4deg;
   animation-delay: -4s;
 }
 
 .glasses {
-  bottom: 16%;
-  right: 8%;
-  --tilt: -6deg;
+  bottom: 12%;
+  right: 6%;
+  width: 200px;
+  height: 74px;
+  --tilt: -4deg;
   animation-delay: -6s;
 }
 
 .earring {
-  top: 46%;
-  right: 11%;
-  width: 64px;
-  height: 64px;
-  --tilt: 4deg;
+  top: 42%;
+  right: 10%;
+  width: 78px;
+  height: 116px;
+  --tilt: 0deg;
   animation-delay: -3s;
 }
 
