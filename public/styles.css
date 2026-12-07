@@ -332,8 +332,91 @@ th {
   }
 }
 
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+.products {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.product {
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  fill: none;
+  stroke: #161616;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.22;
+  animation: drift 10s ease-in-out infinite;
+}
+
+.bag {
+  top: 8%;
+  left: 6%;
+  --tilt: -8deg;
+}
+
+.dress {
+  top: 18%;
+  right: 7%;
+  --tilt: 6deg;
+  animation-delay: -2s;
+}
+
+.heel {
+  top: 58%;
+  left: 5%;
+  --tilt: 10deg;
+  animation-delay: -4s;
+}
+
+.glasses {
+  bottom: 16%;
+  right: 8%;
+  --tilt: -6deg;
+  animation-delay: -6s;
+}
+
+.earring {
+  top: 46%;
+  right: 11%;
+  width: 64px;
+  height: 64px;
+  --tilt: 4deg;
+  animation-delay: -3s;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt));
+  }
+  50% {
+    transform: translateY(-16px) rotate(var(--tilt));
+  }
+}
+
+@media (max-width: 1080px) {
+  .products {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto;
+  }
+
+  .product {
+    animation: none;
   }
 }
