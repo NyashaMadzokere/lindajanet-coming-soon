@@ -1,20 +1,24 @@
-# One free web service. This workspace is already at Render's limit of
-# 25 services and databases, so this file does not create a Postgres instance.
-# After deploy, set DATABASE_URL on the service to keep emails across restarts.
-# Without that variable, emails are stored on the service disk and disappear
-# when the free instance sleeps or redeploys.
+# The email list is a file on a persistent disk. Render's normal filesystem
+# is wiped on every deploy and restart, which emptied the admin list.
+# The service is already on a paid plan, which is required for a disk.
 
 services:
   - type: web
     name: lindajanet-coming-soon
     runtime: node
-    plan: free
+    plan: 0.5c-512mb
     region: frankfurt
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /health
+    disk:
+      name: subscribers
+      mountPath: /var/data
+      sizeGB: 1
     envVars:
       - key: ADMIN_SECRET
         generateValue: true
+      - key: DATA_DIR
+        value: /var/data
       - key: NODE_VERSION
         value: "22"

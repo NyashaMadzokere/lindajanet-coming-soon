@@ -6,7 +6,8 @@ const { Pool } = require("pg");
 
 const PORT = Number(process.env.PORT) || 3000;
 const ADMIN_SECRET = process.env.ADMIN_SECRET || "";
-const DATA_FILE = path.join(__dirname, "data", "subscribers.json");
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
+const DATA_FILE = path.join(DATA_DIR, "subscribers.json");
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const COOKIE_NAME = "lj_admin";
 
@@ -340,6 +341,6 @@ async function prepareDatabase() {
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Linda Janet coming soon listening on 0.0.0.0:${PORT}`);
-  if (!pool) console.log("Email storage: local file data/subscribers.json");
+  if (!pool) console.log(`Email storage: local file ${DATA_FILE}`);
   prepareDatabase();
 });

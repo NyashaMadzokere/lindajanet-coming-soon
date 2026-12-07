@@ -46,7 +46,7 @@ git push -u origin main
 
 After the first deploy, open the web service → **Environment**. Copy `ADMIN_SECRET` and open `https://your-service.onrender.com/admin` with that secret.
 
-To keep the email list when the free service sleeps, add `DATABASE_URL` in that same Environment page and use a Postgres connection string you already have. Save the variable, then redeploy. Without `DATABASE_URL`, emails are written to the service disk and are lost on sleep or redeploy.
+Emails are written to the persistent disk at `/var/data`, so the list survives deploys and restarts. A `DATABASE_URL` still takes priority over that file if you add one later.
 
 ### Free plan limits
 
