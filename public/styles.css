@@ -27,7 +27,7 @@ body {
 }
 
 .card {
-  width: min(460px, 100%);
+  width: min(560px, 100%);
   background: var(--card);
   padding: 36px 32px 28px;
 }
@@ -151,8 +151,8 @@ footer,
   text-align: center;
 }
 
-.story h2 {
-  margin: 36px 0 18px;
+.story h1 {
+  margin: 4px 0 18px;
   font-size: 1.65rem;
   font-weight: 400;
   letter-spacing: 0.01em;
